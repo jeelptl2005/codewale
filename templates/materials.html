@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Materials — Code Wale{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/materials.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+  <!-- Page Header -->
+  <div class="section-heading reveal">
+    <div class="tag">📚 Learning Resources</div>
+    <h1>Programming <span class="gradient-text">Materials</span></h1>
+    <p>Explore curated materials for frontend, backend languages, and university resources.</p>
+  </div>
+
+  <!-- ── Search & Filter Bar ── -->
+  <div class="controls-bar reveal mb-10">
+    <div class="flex flex-col sm:flex-row gap-4 items-center">
+      <!-- Search -->
+      <div class="search-wrapper flex-1 w-full sm:max-w-sm">
+        <svg class="search-icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0"/>
+        </svg>
+        <input type="text" id="search-input" placeholder="Search languages..." class="form-input" />
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex gap-2 flex-wrap justify-center">
+        <button class="filter-tab active" data-filter="all">🌐 All</button>
+        <button class="filter-tab" data-filter="frontend">🎨 Frontend</button>
+        <button class="filter-tab" data-filter="backend">⚙️ Backend</button>
+        <button class="filter-tab" ><a href="#university">🎓 University Materials</a></button>
+        
+      </div>
+    </div>
+
+    <!-- Results count -->
+    <p class="text-sm opacity-50 mt-3" id="results-count">Loading...</p>
+  </div>
+
+  <!-- ── Language Cards Grid ── -->
+  <div id="lang-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+    <!-- Skeleton loaders -->
+    {% for i in range(8) %}
+    <div class="lang-card skeleton-card animate-pulse">
+      <div class="w-12 h-12 rounded-2xl bg-white/5 mb-4"></div>
+      <div class="h-4 bg-white/5 rounded w-2/3 mb-2"></div>
+      <div class="h-3 bg-white/5 rounded w-full mb-1"></div>
+      <div class="h-3 bg-white/5 rounded w-4/5"></div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Empty state -->
+  <div id="empty-state" class="empty-state hidden">
+    <div class="icon">🔍</div>
+    <h3 class="text-xl font-bold mb-2">No languages found</h3>
+    <p class="opacity-60">Try a different search term or filter.</p>
+  </div>
+
+  <!-- ════════════════════════════════
+       UNIVERSITY MATERIALS SECTION
+  ════════════════════════════════ -->
+  <div id="university" class="mt-20">
+    <div class="section-heading reveal">
+      <div class="tag">🎓 University Resources</div>
+      <h2>University <span class="gradient-text">Materials</span></h2>
+      <p>Semester-wise notes and PDFs for enrolled students.</p>
+    </div>
+
+    <!-- University Selector -->
+    <div class="reveal mb-10 text-center">
+      <div class="inline-flex bg-white/5 border border-white/10 rounded-2xl p-1.5 gap-1">
+        <button class="uni-tab active" data-uni="parul_university">
+          🏫 Parul University
+        </button>
+      </div>
+    </div>
+
+    <!-- Parul University Content -->
+    <div id="uni-parul_university" class="uni-content">
+      <!-- Department Tabs -->
+      <div class="flex gap-3 mb-8 flex-wrap reveal">
+        <button class="filter-tab active" data-dept="B.Tech" id="dept-B.Tech">🖥️ B.Tech</button>
+      </div>
+
+      <!-- Course Tabs will be inserted by JS -->
+      <div id="course-tabs" class="flex gap-2 mb-6 flex-wrap"></div>
+
+      <!-- Semester Accordion (filled by JS) -->
+      <div id="semester-container" class="space-y-4">
+        <div class="text-center py-8"><div class="spinner mx-auto"></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ Language Detail Modal ══ -->
+<div id="lang-modal" class="modal-overlay">
+  <div class="modal-box">
+    <button onclick="closeModal()" class="float-right text-2xl opacity-50 hover:opacity-100 transition-opacity leading-none">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/materials.js') }}"></script>
+{% endblock %}

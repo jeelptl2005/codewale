@@ -1,0 +1,37 @@
+/* ═══════════════════════════
+   index.css — Home Page
+═══════════════════════════ */
+
+.terminal-card { position: relative; }
+
+.floating-badge {
+  position: absolute;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  z-index: 10;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+  color: #6366f1;
+}
+@keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+
+/* Scrolling ticker */
+.langs-ticker-wrapper { padding: 16px 0; }
+.langs-ticker {
+  animation: ticker 40s linear infinite;
+}
+.langs-ticker-wrapper:hover .langs-ticker { animation-play-state: paused; }
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.university-cta { border: 1px solid rgba(99,102,241,0.3); }
+
+.tech-tag { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }

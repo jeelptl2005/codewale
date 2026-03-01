@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Contact Us — Code Wale{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/contact.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+
+  <div class="section-heading reveal">
+    <div class="tag">✉️ Get In Touch</div>
+    <h1>Contact <span class="gradient-text">Us</span></h1>
+    <p>Have a question, suggestion, or collaboration idea? We'd love to hear from you!</p>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
+
+    <!-- Contact Info Cards -->
+    <div class="reveal-left space-y-5">
+      {% set info_items = [
+        ('📧', 'Email', 'hello@codewale.dev', 'Drop us a line anytime.'),
+        ('💬', 'Discord', 'codewale.dev/discord', 'Join our community server.'),
+        ('🐙', 'GitHub', 'github.com/codewale', 'See our open-source work.'),
+        ('⏰', 'Response Time', '24-48 hours', 'We reply to all messages.')
+      ] %}
+      {% for icon, label, value, sub in info_items %}
+      <div class="contact-info-card card">
+        <div class="flex items-center gap-4">
+          <div class="contact-icon w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-2xl flex-shrink-0">
+            {{ icon }}
+          </div>
+          <div>
+            <div class="text-xs font-bold opacity-50 uppercase tracking-wider mb-0.5">{{ label }}</div>
+            <div class="font-semibold">{{ value }}</div>
+            <div class="text-xs opacity-50">{{ sub }}</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+
+      <!-- Map / Location card -->
+      <div class="card bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="text-2xl">📍</span>
+          <h3 class="font-bold">Based in India</h3>
+        </div>
+        <p class="text-sm opacity-60">Vadodara, Gujarat · Parul University Campus</p>
+        <div class="mt-4 h-32 rounded-xl bg-white/5 flex items-center justify-center border border-white/10">
+          <span class="opacity-30 text-sm">🗺️ Map Placeholder</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="reveal-right">
+      <div class="card">
+        <h2 class="text-2xl font-black mb-6">Send a <span class="gradient-text">Message</span></h2>
+        <form method="POST" action="{{ url_for('contact') }}" id="contact-form">
+          <div class="form-group">
+            <label class="form-label">Your Name *</label>
+            <input type="text" name="name" class="form-input" placeholder="John Doe" required minlength="2" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" name="email" class="form-input" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <select name="subject" class="form-input">
+              <option value="">Select a topic...</option>
+              <option>General Enquiry</option>
+              <option>Bug Report</option>
+              <option>Feature Request</option>
+              <option>University Materials</option>
+              <option>Collaboration</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message *</label>
+            <textarea name="message" class="form-input" placeholder="Tell us how we can help..." required minlength="10"></textarea>
+          </div>
+          <button type="submit" id="submit-btn" class="btn-primary w-full py-4 text-base">
+            <span id="btn-text">🚀 Send Message</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="max-w-3xl mx-auto mt-20">
+    <div class="section-heading reveal">
+      <div class="tag">FAQ</div>
+      <h2>Frequently Asked <span class="gradient-text">Questions</span></h2>
+    </div>
+    <div class="space-y-4" id="faq-container">
+      {% set faqs = [
+        ('Is Code Wale completely free?', 'Yes! Code Wale is 100% free to use. We believe quality coding education should be accessible to everyone.'),
+        ('Can I contribute materials?', 'Absolutely! We welcome contributions. Contact us or open a pull request on GitHub with your materials or code examples.'),
+        ('How do I download university materials?', 'Navigate to Materials > University Materials, select your course and semester, then click the Download button next to any subject.'),
+        ('Is the content regularly updated?', 'Yes, we continuously add new languages, code examples, and university materials. Follow us on GitHub to stay updated.'),
+        ('Can I suggest a new feature?', 'Of course! Use the contact form above and select "Feature Request" as the subject. We review all suggestions.')
+      ] %}
+      {% for q, a in faqs %}
+      <div class="faq-item card p-0 reveal" style="transition-delay: {{ loop.index0 * 80 }}ms">
+        <div class="accordion-header px-6 py-4" onclick="toggleFaq(this)">
+          <span class="font-semibold text-sm">{{ q }}</span>
+          <svg class="accordion-icon w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+        <div class="accordion-body">
+          <p class="px-6 pb-5 text-sm opacity-60 leading-relaxed">{{ a }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+{% endblock %}

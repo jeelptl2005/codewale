@@ -1,0 +1,959 @@
+{% extends "base.html" %}
+
+{% block title %}Learn {{ lang_data.name }} - Code Wale{% endblock %}
+
+{% block extra_css %}
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #f0f0ff;
+    }
+
+    .learn-wrapper {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        overflow: hidden;
+        background-color: #f0f0ff;
+        z-index: 1;
+    }
+
+    /* Sidebar */
+    .w3-sidebar {
+        width: 280px;
+        background-color: #ffffff;
+        border-right: 1px solid rgba(99, 102, 241, 0.15);
+        height: 100%;
+        flex-shrink: 0;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.02);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar-header {
+        padding: 20px;
+        border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+        background: white;
+        flex-shrink: 0;
+    }
+
+    .sidebar-topics {
+        flex: 1;
+        overflow-y: auto;
+        padding-bottom: 10px;
+    }
+
+    .sidebar-topics::-webkit-scrollbar { width: 5px; }
+    .sidebar-topics::-webkit-scrollbar-track { background: #f1f1f1; }
+    .sidebar-topics::-webkit-scrollbar-thumb {
+        background: {{ lang_data.color }};
+        border-radius: 10px;
+    }
+
+    /* Category Header - Dynamic */
+    .sidebar-category {
+        padding: 15px 20px 5px;
+        font-size: 21px;
+        font-weight: 700;
+        color: black;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    .sidebar-category .cat-badge {
+        background: {{ lang_data.color }}20;
+        padding: 2px 8px;
+        border-radius: 10px;
+        color: {{ lang_data.color }};
+        font-size: 0.65rem;
+        font-weight: 700;
+    }
+
+    .sidebar-category .cat-line {
+        flex: 1;
+        height: 1px;
+        background: {{ lang_data.color }}20;
+    }
+
+    /* Category Icons mapping */
+    .cat-icon-basics::before    { content: ""; margin-right: 4px; }
+    .cat-icon-oops::before      { content: ""; margin-right: 4px; }
+    .cat-icon-advanced::before  { content: ""; margin-right: 4px; }
+    .cat-icon-projects::before  { content: ""; margin-right: 4px; }
+    .cat-icon-default::before   { content: ""; margin-right: 4px; }
+
+    .w3-sidebar-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 15px 8px 20px;
+        margin: 2px 8px;
+        border-radius: 8px;
+        cursor: pointer;
+        color: #4a5568;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+        background-color: transparent;
+        text-decoration: none;
+    }
+
+    .w3-sidebar-item:hover {
+        background-color: rgba(99, 102, 241, 0.08);
+        color: #6366f1;
+        transform: translateX(3px);
+    }
+
+    .w3-sidebar-item.active {
+        background: linear-gradient(135deg, #6366f1, #818cf8);
+        color: white;
+        box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+    }
+
+    .topic-icon {
+        font-size: 1rem;
+        width: 20px;
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    .topic-name {
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .quiz-badge {
+        margin-left: auto;
+        font-size: 0.6rem;
+        background: {{ lang_data.color }}20;
+        color: {{ lang_data.color }};
+        padding: 2px 6px;
+        border-radius: 10px;
+        flex-shrink: 0;
+    }
+
+    .w3-sidebar-item.active .quiz-badge {
+        background: rgba(255,255,255,0.25);
+        color: white;
+    }
+
+    /* Main content */
+    .w3-main {
+        flex: 1;
+        overflow-y: auto;
+        padding: 30px;
+        background-color: #f8f9ff;
+        height: 100%;
+    }
+
+    .lang-header {
+        background: linear-gradient(135deg, {{ lang_data.color }}15, #ffffff);
+        padding: 25px 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        border: 1px solid {{ lang_data.color }}30;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .lang-icon {
+        font-size: 4rem;
+        background: {{ lang_data.color }}10;
+        width: 80px;
+        height: 80px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid {{ lang_data.color }}30;
+    }
+
+    .lang-title h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #1a1a2e;
+        margin: 0;
+    }
+
+    .lang-title p {
+        color: #4a5568;
+        margin: 5px 0 0;
+    }
+
+    .content-section {
+        background: white;
+        border-radius: 15px;
+        border: 1px solid #e2e8f0;
+        padding: 30px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid {{ lang_data.color }};
+    }
+
+    .prose {
+        color: #2d3748;
+        line-height: 1.8;
+        font-size: 1rem;
+    }
+
+    .prose h3 {
+        color: #1a1a2e;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 25px 0 15px;
+    }
+
+    .prose p {
+        margin-bottom: 15px;
+        color: #2d3748;
+    }
+
+    .prose pre {
+        background: #1e1e2e;
+        color: #e2e8f0;
+        padding: 20px;
+        border-radius: 12px;
+        overflow-x: auto;
+        margin: 20px 0;
+        border: 1px solid {{ lang_data.color }}40;
+    }
+
+    .prose code {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.9rem;
+    }
+
+    /* Quiz Section */
+    .quiz-section {
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 2px dashed {{ lang_data.color }}40;
+    }
+
+    .quiz-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .quiz-title span {
+        background: {{ lang_data.color }};
+        color: white;
+        padding: 5px 15px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+    }
+
+    .quiz-progress {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        background: #f8fafc;
+        padding: 15px 20px;
+        border-radius: 12px;
+    }
+
+    .quiz-counter {
+        background: {{ lang_data.color }};
+        color: white;
+        padding: 5px 15px;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .quiz-score {
+        font-size: 1rem;
+        color: #64748b;
+    }
+
+    .quiz-score span {
+        color: {{ lang_data.color }};
+        font-weight: 700;
+        font-size: 1.2rem;
+    }
+
+    .quiz-question-box {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        border: 1px solid #e2e8f0;
+    }
+
+    .quiz-question-text {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #1a1a2e;
+        margin-bottom: 25px;
+        line-height: 1.6;
+    }
+
+    .quiz-options {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .quiz-option {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 20px;
+        background: #f8fafc;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .quiz-option:hover {
+        background: {{ lang_data.color }}10;
+        border-color: {{ lang_data.color }};
+        transform: translateX(5px);
+    }
+
+    .quiz-option.selected {
+        background: {{ lang_data.color }}15;
+        border-color: {{ lang_data.color }};
+    }
+
+    .quiz-option.correct {
+        background: #22c55e20;
+        border-color: #22c55e;
+    }
+
+    .quiz-option.wrong {
+        background: #ef444420;
+        border-color: #ef4444;
+    }
+
+    .quiz-option .option-letter {
+        width: 30px;
+        height: 30px;
+        background: white;
+        border: 2px solid currentColor;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .quiz-option.selected .option-letter {
+        background: {{ lang_data.color }};
+        color: white;
+        border-color: {{ lang_data.color }};
+    }
+
+    .quiz-explanation {
+        background: #f8fafc;
+        border-left: 4px solid {{ lang_data.color }};
+        padding: 15px 20px;
+        border-radius: 10px;
+        margin: 20px 0;
+        display: none;
+    }
+
+    .quiz-explanation.show { display: block; }
+
+    .quiz-navigation {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .quiz-btn {
+        padding: 12px 30px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+        font-family: inherit;
+    }
+
+    .quiz-btn-primary {
+        background: {{ lang_data.color }};
+        color: white;
+    }
+
+    .quiz-btn-primary:hover:not(:disabled) {
+        opacity: 0.9;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px {{ lang_data.color }}40;
+    }
+
+    .quiz-btn-secondary {
+        background: white;
+        color: {{ lang_data.color }};
+        border: 2px solid {{ lang_data.color }};
+    }
+
+    .quiz-btn-secondary:hover:not(:disabled) {
+        background: {{ lang_data.color }}10;
+    }
+
+    .quiz-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    /* Navigation buttons */
+    .nav-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .nav-btn {
+        padding: 10px 25px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.2s;
+        border: 1px solid {{ lang_data.color }};
+    }
+
+    .prev-btn {
+        background: white;
+        color: {{ lang_data.color }};
+    }
+
+    .prev-btn:hover {
+        background: {{ lang_data.color }}10;
+        transform: translateX(-3px);
+    }
+
+    .next-btn {
+        background: {{ lang_data.color }};
+        color: white;
+    }
+
+    .next-btn:hover {
+        opacity: 0.9;
+        transform: translateX(3px);
+    }
+
+    .nav-btn.disabled {
+        opacity: 0.4;
+        pointer-events: none;
+    }
+
+    /* Coming Soon */
+    .coming-soon {
+        background: #f0f0ff;
+        border-radius: 12px;
+        padding: 40px;
+        text-align: center;
+        border: 2px dashed {{ lang_data.color }}40;
+    }
+
+    .coming-soon h3 { font-size: 1.5rem; color: #1a1a2e; margin-bottom: 10px; }
+    .coming-soon p  { color: #64748b; }
+
+    /* Progress bar in sidebar header */
+    .sidebar-progress-bar {
+        height: 4px;
+        background: #f1f5f9;
+        border-radius: 10px;
+        margin-top: 10px;
+        overflow: hidden;
+    }
+
+    .sidebar-progress-fill {
+        height: 100%;
+        background: {{ lang_data.color }};
+        border-radius: 10px;
+        transition: width 0.5s ease;
+        width: 0%;
+    }
+
+    .sidebar-progress-text {
+        font-size: 0.75rem;
+        color: #94a3b8;
+        margin-top: 4px;
+    }
+
+    /* Toast */
+    .toast-container {
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        z-index: 9999;
+    }
+
+    .toast {
+        background: white;
+        border-radius: 8px;
+        padding: 12px 20px;
+        margin-bottom: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 300px;
+        animation: slideIn 0.3s ease;
+        font-family: 'Poppins', sans-serif;
+        border-left: 4px solid;
+    }
+
+    .toast.success { border-left-color: #22c55e; }
+    .toast.error   { border-left-color: #ef4444; }
+    .toast.warning { border-left-color: #f59e0b; }
+    .toast.info    { border-left-color: #3b82f6; }
+
+    .toast-icon    { font-size: 1.2rem; }
+    .toast-content { flex: 1; color: #1a1a2e; }
+    .toast-title   { font-weight: 600; font-size: 0.95rem; }
+    .toast-message { font-size: 0.85rem; color: #64748b; }
+    .toast-close   { cursor: pointer; color: #94a3b8; font-size: 1.1rem; }
+    .toast-close:hover { color: #ef4444; }
+
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to   { transform: translateX(0);    opacity: 1; }
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    .loading-spinner {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #e2e8f0;
+        border-top-color: #3b82f6;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+        .learn-wrapper { top: 70px; }
+
+        .w3-sidebar {
+            width: 0;
+            display: none;
+        }
+
+        .w3-sidebar.active {
+            width: 280px;
+            display: flex;
+            position: fixed;
+            left: 0;
+            top: 70px;
+            bottom: 0;
+            z-index: 1000;
+        }
+
+        .lang-header {
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .lang-icon { width: 60px; height: 60px; font-size: 3rem; }
+        .lang-title h1 { font-size: 1.8rem; }
+
+        .toast-container { top: 80px; right: 10px; left: 10px; }
+        .toast { min-width: auto; width: 100%; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="learn-wrapper">
+
+    <!-- Mobile menu toggle -->
+    <button id="sidebarToggle"
+        class="md:hidden fixed bottom-4 right-4 z-[1001] bg-primary text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+    </button>
+
+    <!-- ═══════════════════════════════════════
+         SIDEBAR — FULLY DYNAMIC
+    ═══════════════════════════════════════ -->
+    <div class="w3-sidebar" id="sidebar">
+
+        <!-- Header -->
+        <div class="sidebar-header">
+            <div class="flex items-center gap-2">
+                <span style="font-size: 2rem;">{{ lang_data.icon }}</span>
+                <div style="flex:1">
+                    <div style="font-size: 1.1rem; font-weight: 700; color: #1a1a2e;">{{ lang_data.name }} Tutorial</div>
+                    <div style="font-size: 0.75rem; color: #64748b;">{{ order|length }} topics</div>
+                </div>
+            </div>
+            <!-- Progress bar -->
+            <div class="sidebar-progress-bar">
+                <div class="sidebar-progress-fill" id="sidebarProgress"></div>
+            </div>
+            <div class="sidebar-progress-text" id="sidebarProgressText">Loading progress...</div>
+        </div>
+
+        <!-- Topics — Dynamic Categories -->
+        <div class="sidebar-topics">
+
+            {# ─── CATEGORY_GROUPS is passed from Flask ─── #}
+            {% for cat_key, topic_list in category_groups.items() %}
+
+            {# Category label: "oops" → "Object Oriented" etc. #}
+            {% set cat_labels = {
+                'basics':   lang_data.name + ' Basics',
+                'oops':     lang_data.name + ' OOPs',
+                'advanced': 'Advanced Topics',
+                'projects': 'Mini Projects',
+                'extras':   'Extra Topics'
+            } %}
+
+            {# Icon class for CSS ::before emoji #}
+            {% set cat_icon_class = 'cat-icon-' + cat_key if cat_key in ['basics','oops','advanced','projects'] else 'cat-icon-default' %}
+
+            <div class="sidebar-category">
+                <span class="{{ cat_icon_class }}">
+                    {{ cat_labels.get(cat_key, cat_key | title) | upper }}
+                </span>
+                <span class="cat-badge">{{ topic_list | length }}</span>
+                <div class="cat-line"></div>
+            </div>
+
+            {% for section_id in topic_list %}
+                {% set topic_data = lang_data.content.get(section_id, {}) if lang_data.content is defined else {} %}
+                {% set has_quiz   = topic_data.quiz is defined and topic_data.quiz and topic_data.quiz | length > 0 %}
+
+                <a href="{{ url_for('learn_language', lang=lang, section=section_id) }}"
+                   class="w3-sidebar-item {% if section_id == section %}active{% endif %}">
+
+                    <span class="topic-icon">
+                        {% if section_id == section %}▶{% else %}○{% endif %}
+                    </span>
+
+                    <span class="topic-name">
+                        {{ topic_data.title if topic_data.title is defined else section_id | title }}
+                    </span>
+
+                    {% if has_quiz %}
+                    <span class="quiz-badge">Quiz</span>
+                    {% endif %}
+                </a>
+            {% endfor %}
+
+            {% endfor %}
+
+        </div>{# end sidebar-topics #}
+    </div>{# end w3-sidebar #}
+
+
+    <!-- ═══════════════════════════════════════
+         MAIN CONTENT
+    ═══════════════════════════════════════ -->
+    <div class="w3-main" id="main">
+        <div class="content-section">
+
+            {% if section_data is defined and section_data.title is defined %}
+            <h2 class="section-title">{{ section_data.title }}</h2>
+            {% else %}
+            <h2 class="section-title">{{ section | title }}</h2>
+            {% endif %}
+
+            <!-- Content -->
+            <div class="prose">
+                {% if section_data is defined and section_data.content is defined and section_data.content %}
+                    {{ section_data.content | safe }}
+                {% else %}
+                    <div class="coming-soon">
+                        <h3>📚 Content Coming Soon</h3>
+                        <p>We're working hard to bring you this content. Please check back later!</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Quiz Section -->
+            {% if section_data is defined and section_data.quiz is defined
+                  and section_data.quiz and section_data.quiz | length > 0 %}
+            <div class="quiz-section">
+                <div class="quiz-title">
+                    📝 Topic Quiz
+                    <span>Test Your Knowledge</span>
+                </div>
+
+                <div class="quiz-progress">
+                    <span class="quiz-counter" id="quizCounter">Question 1/{{ section_data.quiz | length }}</span>
+                    <span class="quiz-score">Score: <span id="quizScore">0</span>/{{ section_data.quiz | length }}</span>
+                </div>
+
+                <div id="quizArea"></div>
+            </div>
+            {% endif %}
+
+            <!-- Prev / Next Navigation -->
+            <div class="nav-buttons">
+                {% if prev_section %}
+                    {% set prev_title = lang_data.content[prev_section].title
+                       if lang_data.content is defined and lang_data.content[prev_section] is defined
+                       else prev_section | title %}
+                    <a href="{{ url_for('learn_language', lang=lang, section=prev_section) }}"
+                       class="nav-btn prev-btn">← {{ prev_title }}</a>
+                {% else %}
+                    <span class="nav-btn prev-btn disabled">← Previous</span>
+                {% endif %}
+
+                {% if next_section %}
+                    {% set next_title = lang_data.content[next_section].title
+                       if lang_data.content is defined and lang_data.content[next_section] is defined
+                       else next_section | title %}
+                    <a href="{{ url_for('learn_language', lang=lang, section=next_section) }}"
+                       class="nav-btn next-btn">{{ next_title }} →</a>
+                {% else %}
+                    <span class="nav-btn next-btn disabled">Next →</span>
+                {% endif %}
+            </div>
+
+        </div>{# end content-section #}
+    </div>{# end w3-main #}
+</div>{# end learn-wrapper #}
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════ -->
+<script>
+// ─── QUIZ LOGIC ───────────────────────────────────────────────────────────────
+{% if section_data is defined and section_data.quiz is defined and section_data.quiz %}
+const quizData = {{ section_data.quiz | tojson }};
+let currentQuestion = 0;
+let userAnswers     = new Array(quizData.length).fill(null);
+let quizSubmitted   = new Array(quizData.length).fill(false);
+let score           = 0;
+
+function renderQuestion() {
+    if (!quizData || quizData.length === 0) return;
+    const q       = quizData[currentQuestion];
+    const letters = ['A', 'B', 'C', 'D'];
+
+    let html = `
+        <div class="quiz-question-box">
+            <div class="quiz-question-text">${currentQuestion + 1}. ${q.question}</div>
+            <div class="quiz-options" id="quizOptions">`;
+
+    q.options.forEach((opt, idx) => {
+        const sel   = userAnswers[currentQuestion] === idx ? 'selected' : '';
+        const corr  = quizSubmitted[currentQuestion] && idx === q.correct ? 'correct' : '';
+        const wrong = quizSubmitted[currentQuestion] && userAnswers[currentQuestion] === idx && idx !== q.correct ? 'wrong' : '';
+        html += `
+            <div class="quiz-option ${sel} ${corr} ${wrong}" onclick="selectOption(${idx})">
+                <span class="option-letter">${letters[idx]}</span>
+                ${opt}
+            </div>`;
+    });
+
+    html += `
+            </div>
+            <div class="quiz-explanation ${quizSubmitted[currentQuestion] ? 'show' : ''}" id="quizExplanation">
+                <strong>Explanation:</strong> ${q.explanation}
+            </div>
+            <div class="quiz-navigation">
+                <button class="quiz-btn quiz-btn-secondary" onclick="previousQuestion()"
+                    ${currentQuestion === 0 ? 'disabled' : ''}>← Previous</button>
+                <button class="quiz-btn quiz-btn-primary" onclick="submitAnswer()"
+                    ${userAnswers[currentQuestion] === null || quizSubmitted[currentQuestion] ? 'disabled' : ''}>Submit Answer</button>
+                <button class="quiz-btn quiz-btn-primary" onclick="nextQuestion()"
+                    ${currentQuestion === quizData.length - 1 ? 'disabled' : ''}>Next →</button>
+            </div>
+        </div>`;
+
+    document.getElementById('quizArea').innerHTML = html;
+    document.getElementById('quizCounter').textContent = `Question ${currentQuestion + 1}/${quizData.length}`;
+    updateScore();
+}
+
+function selectOption(idx) {
+    if (!quizSubmitted[currentQuestion]) {
+        userAnswers[currentQuestion] = idx;
+        renderQuestion();
+    }
+}
+
+function submitAnswer() {
+    if (userAnswers[currentQuestion] === null) {
+        showToast('Please select an answer first!', '', 'warning');
+        return;
+    }
+    quizSubmitted[currentQuestion] = true;
+    if (userAnswers[currentQuestion] === quizData[currentQuestion].correct) score++;
+    renderQuestion();
+    updateScore();
+    checkQuizComplete();
+}
+
+function nextQuestion()     { if (currentQuestion < quizData.length - 1) { currentQuestion++; renderQuestion(); } }
+function previousQuestion() { if (currentQuestion > 0) { currentQuestion--; renderQuestion(); } }
+function updateScore()      { document.getElementById('quizScore').textContent = score; }
+
+function checkQuizComplete() {
+    if (quizSubmitted.every(v => v === true)) saveQuizProgress();
+}
+
+function saveQuizProgress() {
+    const loadingToast = showLoadingToast('Saving your progress...');
+    fetch('/api/save-quiz-progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            language: '{{ lang }}',
+            topic:    '{{ section }}',
+            score:     score,
+            total:     quizData.length
+        })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (loadingToast) loadingToast.remove();
+        if (data && data.success) {
+            showToast('Quiz Completed!', `Score: ${score}/${quizData.length}. Progress saved.`, 'success', 4000);
+            updateSidebarProgress();
+        } else {
+            showToast('Error', data.error || 'Failed to save progress', 'error', 4000);
+        }
+    })
+    .catch(err => {
+        if (loadingToast) loadingToast.remove();
+        showToast('Network Error', 'Failed to connect to server', 'error', 4000);
+    });
+}
+
+if (quizData && quizData.length > 0) renderQuestion();
+{% endif %}
+
+
+// ─── SIDEBAR PROGRESS ─────────────────────────────────────────────────────────
+function updateSidebarProgress() {
+    fetch('/api/user-progress')
+        .then(r => r.json())
+        .then(data => {
+            if (data.success && data.progress) {
+                const langProgress = data.progress.find(p => p.language === '{{ lang }}');
+                if (langProgress) {
+                    const completed  = langProgress.completed_topics || 0;
+                    const total      = langProgress.total_topics || {{ order | length }};
+                    const percentage = Math.round((completed / total) * 100);
+                    document.getElementById('sidebarProgress').style.width = percentage + '%';
+                    document.getElementById('sidebarProgressText').textContent =
+                        `${completed}/${total} topics completed (${percentage}%)`;
+                } else {
+                    document.getElementById('sidebarProgressText').textContent = 'No progress yet';
+                }
+            }
+        })
+        .catch(err => {
+            document.getElementById('sidebarProgressText').textContent = '';
+        });
+}
+
+
+// ─── TOAST ────────────────────────────────────────────────────────────────────
+function showToast(title, message = '', type = 'info', duration = 3000) {
+    const container = document.getElementById('toastContainer');
+    if (!container) return null;
+    const toastId = 'toast_' + Date.now() + '_' + Math.random();
+    const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+    const toast = document.createElement('div');
+    toast.id        = toastId;
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `
+        <span class="toast-icon">${icons[type] || 'ℹ️'}</span>
+        <div class="toast-content">
+            <div class="toast-title">${title}</div>
+            ${message ? `<div class="toast-message">${message}</div>` : ''}
+        </div>
+        <span class="toast-close" onclick="this.parentElement.remove()">✕</span>`;
+    container.appendChild(toast);
+    if (duration > 0) setTimeout(() => { const t = document.getElementById(toastId); if (t) t.remove(); }, duration);
+    return toast;
+}
+
+function showLoadingToast(message) {
+    const container = document.getElementById('toastContainer');
+    if (!container) return null;
+    const toastId = 'loading_' + Date.now();
+    const toast   = document.createElement('div');
+    toast.id        = toastId;
+    toast.className = 'toast info';
+    toast.innerHTML = `
+        <div class="loading-spinner"></div>
+        <div class="toast-content">
+            <div class="toast-title">Please wait</div>
+            <div class="toast-message">${message}</div>
+        </div>`;
+    container.appendChild(toast);
+    return { remove: () => { const t = document.getElementById(toastId); if (t) t.remove(); } };
+}
+
+
+// ─── MOBILE SIDEBAR ───────────────────────────────────────────────────────────
+document.getElementById('sidebarToggle')?.addEventListener('click', function () {
+    document.getElementById('sidebar').classList.toggle('active');
+});
+
+document.addEventListener('click', function (e) {
+    const sidebar = document.getElementById('sidebar');
+    const toggle  = document.getElementById('sidebarToggle');
+    if (window.innerWidth <= 768 &&
+        sidebar.classList.contains('active') &&
+        !sidebar.contains(e.target) &&
+        !toggle.contains(e.target)) {
+        sidebar.classList.remove('active');
+    }
+});
+
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function () {
+    updateSidebarProgress();
+
+    // Scroll active item into view
+    const activeItem = document.querySelector('.w3-sidebar-item.active');
+    if (activeItem) {
+        activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+});
+</script>
+{% endblock %}

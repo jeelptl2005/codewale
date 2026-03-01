@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}404 Not Found — Code Wale{% endblock %}
+{% block content %}
+<div class="error-page">
+  <div class="text-8xl mb-6 animate-float">🔍</div>
+  <h1 class="text-5xl font-black gradient-text mb-4">404</h1>
+  <h2 class="text-2xl font-bold mb-3">Page Not Found</h2>
+  <p class="opacity-60 max-w-md mb-8">Looks like this page decided to take a vacation. Let's get you back on track!</p>
+  <div class="code-block max-w-sm mx-auto mb-8 text-left">
+    <div class="code-header">
+      <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+    </div>
+    <div class="code-body text-sm">
+      <span class="text-[#ff79c6]">raise</span> <span class="text-[#50fa7b]">PageNotFound</span><span class="text-[#f8f8f2]">(</span>
+      <span class="text-[#f1fa8c]">"404: Lost in the void"</span>
+      <span class="text-[#f8f8f2]">)</span>
+    </div>
+  </div>
+  <a href="/" class="btn-primary px-8 py-3">🏠 Back to Home</a>
+</div>
+{% endblock %}

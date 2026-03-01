@@ -1,0 +1,682 @@
+{% extends "base.html" %}
+
+{% block title %}Certificate of Excellence - Code Wale{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Professional Landscape Certificate */
+    .certificate-wrapper {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 20px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        border-radius: 30px;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+    }
+    
+    .certificate {
+        background: #ffffff;
+        padding: 50px 60px;
+        position: relative;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        border-radius: 20px;
+        border: 1px solid rgba(0,0,0,0.1);
+        aspect-ratio: 1.414 / 1; /* A4 Landscape ratio */
+        width: 100%;
+        background-image: linear-gradient(45deg, #f8f9fa 25%, transparent 25%),
+                          linear-gradient(-45deg, #f8f9fa 25%, transparent 25%);
+        background-size: 60px 60px;
+        background-position: 0 0, 0 30px;
+    }
+    
+    /* Premium Border */
+    .certificate-border {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+        border: 3px double #c0a86a;
+        border-radius: 15px;
+        pointer-events: none;
+        z-index: 1;
+    }
+    
+    /* Inner Border */
+    .certificate-inner-border {
+        position: absolute;
+        top: 35px;
+        left: 35px;
+        right: 35px;
+        bottom: 35px;
+        border: 1px solid rgba(192, 168, 106, 0.3);
+        border-radius: 10px;
+        pointer-events: none;
+        z-index: 1;
+    }
+    
+    /* Gold Corner Accents */
+    .corner {
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        border: 3px solid #c0a86a;
+        z-index: 2;
+    }
+    
+    .corner-tl {
+        top: 30px;
+        left: 30px;
+        border-right: none;
+        border-bottom: none;
+    }
+    
+    .corner-tr {
+        top: 30px;
+        right: 30px;
+        border-left: none;
+        border-bottom: none;
+    }
+    
+    .corner-bl {
+        bottom: 30px;
+        left: 30px;
+        border-right: none;
+        border-top: none;
+    }
+    
+    .corner-br {
+        bottom: 30px;
+        right: 30px;
+        border-left: none;
+        border-top: none;
+    }
+    
+    /* Company Logo/Seal */
+    .company-seal {
+        position: absolute;
+        top: 40px;
+        right: 50px;
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #2c3e50, #34495e);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #c0a86a;
+        font-weight: 900;
+        font-size: 2rem;
+        border: 4px solid #c0a86a;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        z-index: 5;
+        font-family: 'Times New Roman', serif;
+    }
+    
+    /* Header Section */
+    .certificate-header {
+        text-align: center;
+        margin-bottom: 30px;
+        position: relative;
+        z-index: 10;
+        padding-top: 20px;
+    }
+    
+    .certificate-title {
+        font-size: 4rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #2c3e50, #4a5568);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 5px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        font-family: 'Times New Roman', serif;
+        line-height: 1.2;
+    }
+    
+    .certificate-subtitle {
+        font-size: 1.2rem;
+        color: #7f8c8d;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        font-weight: 400;
+        border-bottom: 2px solid #c0a86a;
+        display: inline-block;
+        padding-bottom: 10px;
+        margin-top: 5px;
+    }
+    
+    /* Body Section */
+    .certificate-body {
+        text-align: center;
+        margin: 30px 0 30px;
+        position: relative;
+        z-index: 10;
+        padding: 0 40px;
+    }
+    
+    .presented-to {
+        font-size: 1.1rem;
+        color: #5a6b7a;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        font-weight: 300;
+    }
+    
+    .recipient-name {
+        font-size: 3.8rem;
+        font-weight: 900;
+        color: #1e2b37;
+        margin: 10px 0;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        line-height: 1.2;
+        font-family: 'Times New Roman', serif;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        border-bottom: 2px solid #c0a86a;
+        border-top: 2px solid #c0a86a;
+        padding: 15px 0;
+        display: inline-block;
+        width: 100%;
+    }
+    
+    .awarded-for {
+        font-size: 1.2rem;
+        color: #34495e;
+        margin: 15px 0 10px;
+        font-style: italic;
+        font-weight: 400;
+    }
+    
+    .course-name {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #2c3e50, #4a5568);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 10px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        font-family: 'Times New Roman', serif;
+    }
+    
+    .course-icon {
+        font-size: 3rem;
+    }
+    
+    .achievement-text {
+        font-size: 1rem;
+        color: #5a6b7a;
+        max-width: 700px;
+        margin: 15px auto;
+        line-height: 1.8;
+        font-style: italic;
+        padding: 0 20px;
+    }
+    
+    .score-section {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        margin: 20px 0;
+    }
+    
+    .score-badge {
+        background: linear-gradient(135deg, #27ae60, #2ecc71);
+        color: white;
+        padding: 8px 25px;
+        border-radius: 40px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        display: inline-block;
+        box-shadow: 0 3px 10px rgba(39, 174, 96, 0.2);
+        border: 2px solid #fff;
+    }
+    
+    .grade-badge {
+        background: linear-gradient(135deg, #f39c12, #f1c40f);
+        color: white;
+        padding: 8px 25px;
+        border-radius: 40px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        display: inline-block;
+        box-shadow: 0 3px 10px rgba(243, 156, 18, 0.2);
+        border: 2px solid #fff;
+    }
+    
+    /* Footer Section */
+    .certificate-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: 30px;
+        padding: 0 40px;
+        position: relative;
+        z-index: 10;
+    }
+    
+    .signature-box {
+        text-align: center;
+        flex: 1;
+    }
+    
+    .signature-image {
+        height: 60px;
+        margin-bottom: 8px;
+        filter: brightness(0) invert(0); /* Pure black */
+        object-fit: contain;
+    }
+    
+    .signature-line {
+        width: 200px;
+        height: 2px;
+        background: #2c3e50;
+        margin: 5px auto;
+    }
+    
+    .signature-name {
+        font-weight: 700;
+        color: #1e2b37;
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+        font-family: 'Times New Roman', serif;
+    }
+    
+    .signature-title {
+        color: #5a6b7a;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .date-box {
+        text-align: center;
+        flex: 1;
+    }
+    
+    .date-label {
+        color: #5a6b7a;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+    }
+    
+    .date-value {
+        font-weight: 700;
+        color: #1e2b37;
+        font-size: 1rem;
+        border-bottom: 2px solid #c0a86a;
+        padding-bottom: 5px;
+        display: inline-block;
+    }
+    
+    .certificate-id-box {
+        text-align: center;
+        flex: 1;
+    }
+    
+    .id-label {
+        color: #5a6b7a;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+    }
+    
+    .id-value {
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 0.85rem;
+        font-family: monospace;
+        background: #f8f9fa;
+        padding: 5px 10px;
+        border-radius: 5px;
+        border: 1px dashed #c0a86a;
+        display: inline-block;
+    }
+    
+    /* Download Button */
+    .download-btn {
+        background: linear-gradient(135deg, #2c3e50, #34495e);
+        color: white;
+        padding: 15px 45px;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+        margin: 30px 0;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(44, 62, 80, 0.3);
+        border: 2px solid #c0a86a;
+        letter-spacing: 1px;
+    }
+    
+    .download-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(44, 62, 80, 0.4);
+        background: linear-gradient(135deg, #34495e, #2c3e50);
+    }
+    
+    /* Name Input Card */
+    .name-input-card {
+        background: white;
+        border-radius: 30px;
+        padding: 50px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        border: 2px solid #c0a86a;
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto;
+        background-image: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    }
+    
+    .name-input-card h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #2c3e50;
+        margin-bottom: 15px;
+        font-family: 'Times New Roman', serif;
+    }
+    
+    .name-input {
+        max-width: 500px;
+        margin: 30px auto;
+    }
+    
+    .name-input input {
+        width: 100%;
+        padding: 15px 25px;
+        border: 2px solid #c0a86a;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        transition: all 0.3s;
+        font-family: 'Times New Roman', serif;
+        text-align: center;
+        background: #f8f9fa;
+    }
+    
+    .name-input input:focus {
+        border-color: #2c3e50;
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(44, 62, 80, 0.1);
+    }
+    
+    .generate-btn {
+        background: linear-gradient(135deg, #2c3e50, #34495e);
+        color: white;
+        font-size: 1.2rem;
+        font-weight: 700;
+        padding: 15px 40px;
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s;
+        width: 100%;
+        letter-spacing: 1px;
+        border: 2px solid #c0a86a;
+    }
+    
+    .generate-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(44, 62, 80, 0.3);
+    }
+    
+    /* Watermark */
+    .watermark {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-30deg);
+        font-size: 10rem;
+        opacity: 0.02;
+        color: #2c3e50;
+        font-weight: 900;
+        pointer-events: none;
+        z-index: 0;
+        white-space: nowrap;
+        font-family: 'Times New Roman', serif;
+    }
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+        .certificate {
+            padding: 30px 20px;
+        }
+        
+        .certificate-title {
+            font-size: 2.8rem;
+        }
+        
+        .recipient-name {
+            font-size: 2.5rem;
+        }
+        
+        .course-name {
+            font-size: 1.8rem;
+        }
+        
+        .certificate-footer {
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .signature-line {
+            width: 150px;
+        }
+        
+        .company-seal {
+            width: 70px;
+            height: 70px;
+            font-size: 1.5rem;
+            top: 20px;
+            right: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="certificate-wrapper">
+    {% if not certificate_generated %}
+    <!-- Name Input Form -->
+    <div class="name-input-card">
+        <div style="font-size: 4rem; margin-bottom: 20px;">🏆</div>
+        <h2>CERTIFICATE OF EXCELLENCE</h2>
+        <p style="color: #5a6b7a;">Please enter your full name as it should appear on the certificate</p>
+        
+        <div class="name-input">
+            <input type="text" id="fullName" placeholder="e.g., JOHN A. DOE" 
+                   value="{{ user.full_name or user.username }}">
+            <button onclick="saveNameAndGenerate()" class="generate-btn">
+                GENERATE CERTIFICATE →
+            </button>
+        </div>
+        
+        <p style="color: #95a5a6; font-size: 0.85rem; margin-top: 20px;">
+            <span style="color: #c0a86a;">⏎</span> Name will be displayed in UPPERCASE
+        </p>
+    </div>
+    
+    {% else %}
+    <!-- Professional Landscape Certificate -->
+    <div class="certificate" id="certificate">
+        <!-- Borders -->
+        <div class="certificate-border"></div>
+        <div class="certificate-inner-border"></div>
+        
+        <!-- Gold Corners -->
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+        
+        <!-- Company Seal -->
+        <div class="company-seal">
+            <span>CW</span>
+        </div>
+        
+        <!-- Watermark -->
+        <div class="watermark">CODE WALE</div>
+        
+        <!-- Header -->
+        <div class="certificate-header">
+            <div class="certificate-title">CODE WALE</div>
+            <div class="certificate-subtitle">CERTIFICATE OF EXCELLENCE</div>
+        </div>
+        
+        <!-- Body -->
+        <div class="certificate-body">
+            <div class="presented-to">THIS CERTIFICATE IS PROUDLY PRESENTED TO</div>
+            
+            <div class="recipient-name">{{ user.full_name|upper or user.username|upper }}</div>
+            
+            <div class="awarded-for">in recognition of successfully completing the comprehensive program in</div>
+            
+            <div class="course-name">
+                <span class="course-icon">{{ language.icon }}</span>
+                <span>{{ language.name }} PROGRAMMING</span>
+            </div>
+            
+            <!-- Certificate mein condition display -->
+            <div class="achievement-text">
+                "Demonstrating exceptional proficiency in 
+                {% if attempted_questions >= 10 and score >= 70 %}
+                    both comprehensive practice and scoring excellence
+                {% elif attempted_questions >= 10 %}
+                    completing 10+ questions ({{ attempted_questions }}/50 attempted)
+                {% elif score >= 70 %}
+                    achieving {{ score }}% score with {{ attempted_questions }} questions attempted
+                {% endif %}"
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="certificate-footer">
+            <div class="signature-box">
+                <img src="{{ url_for('static', filename='signature.png') }}" 
+                     alt="Signature" 
+                     class="signature-image"
+                     onerror="this.style.display='none'">
+                <div class="signature-line"></div>
+                <div class="signature-name">JEEL PATEL</div>
+                <div class="signature-title">FOUNDER</div>
+            </div>
+            
+            <div class="date-box">
+                <div class="date-label">DATE</div>
+                <div class="date-value">{{ date }}</div>
+            </div>
+            
+            <div class="certificate-id-box">
+                <div class="id-label">CERTIFICATE ID</div>
+                <div class="id-value">{{ certificate_id }}</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Download Button -->
+    <div class="text-center">
+        <button onclick="downloadCertificate()" class="download-btn">
+            ⬇ DOWNLOAD CERTIFICATE (PDF)
+        </button>
+        <br>
+        <a href="{{ url_for('dashboard') }}" class="text-primary hover:underline mt-4 inline-block" style="color: #2c3e50;">
+            ← Back to Dashboard
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<!-- PDF Generation Script -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+function saveNameAndGenerate() {
+    const name = document.getElementById('fullName').value.trim().toUpperCase();
+    if(!name) {
+        alert('Please enter your name');
+        return;
+    }
+    
+    fetch('/api/save-full-name', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ full_name: name })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success) {
+            window.location.reload();
+        } else {
+            alert('Error saving name. Please try again.');
+        }
+    })
+    .catch(err => {
+        alert('Network error. Please try again.');
+    });
+}
+
+function downloadCertificate() {
+    const element = document.getElementById('certificate');
+    
+    // Professional PDF options for landscape
+    const opt = {
+        margin:        [0.3, 0.3, 0.3, 0.3],
+        filename:      `CodeWale_Certificate_{{ user.full_name|upper or user.username|upper }}.pdf`,
+        image:         { type: 'jpeg', quality: 1 },
+        html2canvas:   { 
+            scale: 3,
+            backgroundColor: '#ffffff',
+            logging: false,
+            letterRendering: true,
+            useCORS: true
+        },
+        jsPDF:         { 
+            unit: 'in', 
+            format: 'a4', 
+            orientation: 'landscape',
+            compress: true
+        }
+    };
+    
+    // Show loading
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '⏳ GENERATING PDF...';
+    btn.disabled = true;
+    
+    html2pdf().set(opt).from(element).save()
+        .then(() => {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        })
+        .catch(err => {
+            console.error('PDF Error:', err);
+            alert('Error generating PDF. Please try again.');
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        });
+}
+
+// Ensure signature is black
+window.addEventListener('load', function() {
+    const signatureImg = document.querySelector('.signature-image');
+    if (signatureImg) {
+        signatureImg.onload = function() {
+            this.style.filter = 'brightness(0) invert(0)';
+        };
+    }
+});
+</script>
+{% endblock %}

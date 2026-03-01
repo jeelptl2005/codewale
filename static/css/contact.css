@@ -1,0 +1,20 @@
+/* contact.css */
+
+.contact-info-card { transition: all 0.3s ease; }
+.contact-info-card:hover { border-color: rgba(99,102,241,0.4); transform: translateY(-3px); }
+
+.faq-item { overflow: hidden; }
+
+select.form-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236366f1'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  padding-right: 40px;
+}
+
+select.form-input option {
+  background: var(--bg2);
+  color: var(--text);
+}

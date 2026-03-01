@@ -1,0 +1,92 @@
+/* codes.css */
+
+.controls-bar {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 24px;
+  backdrop-filter: blur(12px);
+}
+
+/* Sidebar */
+.lang-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+.lang-btn:hover {
+  background: rgba(99,102,241,0.1);
+  color: var(--text);
+}
+.lang-btn.active {
+  background: rgba(99,102,241,0.15);
+  color: var(--primary);
+  font-weight: 700;
+}
+.lang-btn .lang-emoji { font-size: 1.1rem; }
+
+/* Code Tabs */
+.code-tab {
+  padding: 8px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Poppins', sans-serif;
+  white-space: nowrap;
+}
+.code-tab.active {
+  background: rgba(99,102,241,0.15);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Practice cards */
+.practice-card { cursor: pointer; }
+.practice-card:hover { transform: translateY(-4px); }
+
+/* Practice modal */
+.practice-body {
+  background: #0d0d1f;
+  border: 1px solid rgba(99,102,241,0.2);
+  border-radius: 14px;
+  padding: 20px;
+  margin: 16px 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* Hint box */
+.hint-box {
+  background: rgba(245,158,11,0.1);
+  border: 1px solid rgba(245,158,11,0.3);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: none;
+}
+.hint-box.visible { display: block; }
+
+/* Sample tab scroller */
+.sample-tabs-wrapper { overflow-x: auto; scrollbar-width: none; }
+.sample-tabs-wrapper::-webkit-scrollbar { display: none; }
+.sample-tabs { display: flex; gap: 8px; min-width: max-content; padding-bottom: 4px; }
+
+/* Code line numbers */
+.code-body { position: relative; }

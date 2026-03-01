@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Codes — Code Wale{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/codes.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+  <!-- Page Header -->
+  <div class="section-heading reveal">
+    <div class="tag">💻 Code Library</div>
+    <h1>Code <span class="gradient-text">Examples</span> &amp; Practice</h1>
+    <p>Explore sample code snippets and sharpen your skills with practice problems.</p>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls-bar reveal mb-10">
+    <div class="flex flex-col sm:flex-row gap-4 items-center flex-wrap">
+      <!-- Search -->
+      <div class="search-wrapper flex-1 w-full sm:max-w-xs">
+        <svg class="search-icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0"/>
+        </svg>
+        <input type="text" id="code-search" placeholder="Search languages..." class="form-input" />
+      </div>
+
+      <!-- View toggle -->
+      <div class="flex gap-2 ml-auto">
+        <button id="view-samples" class="filter-tab active">📋 Samples</button>
+        <button id="view-practice" class="filter-tab">🏆 Practice</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Language Sidebar + Content -->
+  <div class="grid lg:grid-cols-[260px_1fr] gap-8">
+
+    <!-- Sidebar: Language List -->
+    <div class="lang-sidebar">
+      <div class="card p-3 sticky top-24">
+        <h3 class="font-bold text-sm mb-3 px-2 opacity-60 uppercase tracking-wider">Languages</h3>
+        <div id="lang-list" class="space-y-1">
+          <!-- filled by JS -->
+          <div class="spinner mx-auto my-4"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="code-content">
+      <div class="flex items-center justify-center h-64">
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Practice Modal -->
+<div id="practice-modal" class="modal-overlay">
+  <div class="modal-box max-w-2xl">
+    <button onclick="closePracticeModal()" class="float-right text-2xl opacity-50 hover:opacity-100 transition-opacity leading-none">✕</button>
+    <div id="practice-modal-content"></div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/codes.js') }}"></script>
+{% endblock %}

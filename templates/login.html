@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Login — Code Wale{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+  <div class="auth-card reveal">
+    <!-- Logo -->
+    <div class="text-center mb-8">
+      <a href="{{ url_for('index') }}" class="inline-flex items-center gap-2 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-black">&lt;/&gt;</div>
+      </a>
+      <h1 class="text-2xl font-black">Welcome Back 👋</h1>
+      <p class="text-sm opacity-60 mt-1">Sign in to continue your coding journey</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('login') }}" id="login-form">
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" name="email" class="form-input" placeholder="you@example.com" required autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">
+          Password
+          <a href="#" class="float-right text-xs text-primary hover:underline">Forgot password?</a>
+        </label>
+        <div class="password-field">
+          <input type="password" name="password" id="password-input" class="form-input" placeholder="Enter your password" required autocomplete="current-password" />
+          <button type="button" class="pass-toggle" onclick="togglePassword('password-input', this)">👁️</button>
+        </div>
+      </div>
+
+      <button type="submit" id="login-btn" class="btn-primary w-full py-4 text-base mt-2">
+        <span id="login-btn-text">🔐 Sign In</span>
+      </button>
+    </form>
+
+    <div class="divider my-6">
+      <span>or</span>
+    </div>
+
+    <!-- Resend verification -->
+    <details class="resend-section mb-4 text-center">
+      <summary class="text-sm text-primary cursor-pointer hover:underline">Didn't receive verification email?</summary>
+      <form method="POST" action="{{ url_for('resend_verification') }}" class="mt-4">
+        <input type="email" name="email" class="form-input text-sm mb-3" placeholder="Enter your email" required />
+        <button type="submit" class="btn-ghost text-sm w-full">📨 Resend Verification</button>
+      </form>
+    </details>
+
+    <p class="text-center text-sm opacity-60">
+      Don't have an account?
+      <a href="{{ url_for('signup') }}" class="text-primary font-semibold hover:underline">Sign up free →</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

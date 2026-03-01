@@ -1,0 +1,254 @@
+{
+  "python": [
+    {
+      "question": "What is the output of print(2 ** 3)?",
+      "options": ["6", "8", "9", "5"],
+      "correct": 1
+    },
+    {
+      "question": "Which of the following is a valid variable name in Python?",
+      "options": ["2variable", "my-var", "_myVar", "my var"],
+      "correct": 2
+    },
+    {
+      "question": "What is the correct file extension for Python files?",
+      "options": [".py", ".python", ".p", ".pt"],
+      "correct": 0
+    },
+    {
+      "question": "Which function is used to get input from user in Python?",
+      "options": ["input()", "scan()", "get()", "read()"],
+      "correct": 0
+    },
+    {
+      "question": "What is the output of len('Python')?",
+      "options": ["5", "6", "7", "4"],
+      "correct": 1
+    },
+    {
+      "question": "Which of the following is a mutable data type in Python?",
+      "options": ["tuple", "string", "list", "int"],
+      "correct": 2
+    },
+    {
+      "question": "What does the '//' operator do in Python?",
+      "options": ["Division", "Floor division", "Modulus", "Exponent"],
+      "correct": 1
+    },
+    {
+      "question": "Which keyword is used to define a function in Python?",
+      "options": ["func", "define", "def", "function"],
+      "correct": 2
+    },
+    {
+      "question": "What is the output of 'Hello' * 3?",
+      "options": ["HelloHelloHello", "Hello Hello Hello", "Error", "Hello3"],
+      "correct": 0
+    },
+    {
+      "question": "Which of the following is not a keyword in Python?",
+      "options": ["assert", "pass", "eval", "nonlocal"],
+      "correct": 2
+    },
+    {
+      "question": "What is the output of type(3.14)?",
+      "options": ["<class 'int'>", "<class 'float'>", "<class 'str'>", "<class 'complex'>"],
+      "correct": 1
+    },
+    {
+      "question": "How do you create a list in Python?",
+      "options": ["{}", "[]", "()", "<>"],
+      "correct": 1
+    },
+    {
+      "question": "What is the output of bool(0)?",
+      "options": ["True", "False", "None", "Error"],
+      "correct": 1
+    },
+    {
+      "question": "Which method is used to add an element to a list?",
+      "options": ["add()", "insert()", "append()", "push()"],
+      "correct": 2
+    },
+    {
+      "question": "What does the 'len()' function do?",
+      "options": ["Returns length", "Returns type", "Returns max", "Returns min"],
+      "correct": 0
+    },
+    {
+      "question": "Which of the following is a valid dictionary?",
+      "options": ["{1,2,3}", "{1:'a',2:'b'}", "[1,2,3]", "(1,2,3)"],
+      "correct": 1
+    },
+    {
+      "question": "What is the output of 10 % 3?",
+      "options": ["3", "3.33", "1", "0"],
+      "correct": 2
+    },
+    {
+      "question": "Which loop is used when number of iterations is unknown?",
+      "options": ["for", "while", "do-while", "foreach"],
+      "correct": 1
+    },
+    {
+      "question": "What is the output of 'Hello'[1]?",
+      "options": ["H", "e", "l", "o"],
+      "correct": 1
+    },
+    {
+      "question": "Which keyword is used to handle exceptions?",
+      "options": ["try", "catch", "except", "error"],
+      "correct": 2
+    },
+    {
+      "question": "What is the output of 5 == 5.0?",
+      "options": ["True", "False", "Error", "None"],
+      "correct": 0
+    },
+    {
+      "question": "How do you start a comment in Python?",
+      "options": ["//", "/*", "#", "--"],
+      "correct": 2
+    },
+    {
+      "question": "What is the output of 'abc'.upper()?",
+      "options": ["abc", "ABC", "Abc", "aBC"],
+      "correct": 1
+    },
+    {
+      "question": "Which data type is immutable?",
+      "options": ["list", "dict", "set", "tuple"],
+      "correct": 3
+    },
+    {
+      "question": "What is the output of 2**3?",
+      "options": ["6", "8", "9", "5"],
+      "correct": 1
+    },
+    {
+      "question": "Which function converts string to int?",
+      "options": ["str()", "int()", "float()", "bool()"],
+      "correct": 1
+    },
+    {
+      "question": "What is the output of 'a' in 'apple'?",
+      "options": ["True", "False", "Error", "None"],
+      "correct": 0
+    },
+    {
+      "question": "How do you create a set in Python?",
+      "options": ["[]", "{}", "()", "set()"],
+      "correct": 3
+    },
+    {
+      "question": "What is the output of max(1,2,3)?",
+      "options": ["1", "2", "3", "Error"],
+      "correct": 2
+    },
+    {
+      "question": "Which method removes the last element from a list?",
+      "options": ["remove()", "pop()", "delete()", "discard()"],
+      "correct": 1
+    },
+    {
+      "question": "What is the output of str(123)?",
+      "options": ["123", "'123'", "Error", "int"],
+      "correct": 0
+    },
+    {
+      "question": "Which keyword is used to import modules?",
+      "options": ["import", "include", "using", "require"],
+      "correct": 0
+    },
+    {
+      "question": "What is the output of 3 > 2 and 4 > 5?",
+      "options": ["True", "False", "Error", "None"],
+      "correct": 1
+    },
+    {
+      "question": "How do you check type of variable x?",
+      "options": ["type(x)", "x.type", "typeof(x)", "x.typeof"],
+      "correct": 0
+    },
+    {
+      "question": "What is the output of list(range(3))?",
+      "options": ["[0,1,2]", "[1,2,3]", "[0,1,2,3]", "Error"],
+      "correct": 0
+    },
+    {
+      "question": "Which method returns keys of dictionary?",
+      "options": ["keys()", "values()", "items()", "get()"],
+      "correct": 0
+    },
+    {
+      "question": "What is the output of 'Hello'.lower()?",
+      "options": ["HELLO", "hello", "Hello", "hELLO"],
+      "correct": 1
+    },
+    {
+      "question": "Which operator is used for logical AND?",
+      "options": ["&&", "and", "&", "||"],
+      "correct": 1
+    },
+    {
+      "question": "What is the output of 10 / 3?",
+      "options": ["3", "3.33", "3.3333", "3.0"],
+      "correct": 2
+    },
+    {
+      "question": "How do you create a tuple with one element?",
+      "options": ["(1)", "(1,)", "[1]", "{1}"],
+      "correct": 1
+    },
+    {
+      "question": "What is the output of bool('False')?",
+      "options": ["False", "True", "Error", "None"],
+      "correct": 1
+    },
+    {
+      "question": "Which method adds multiple items to a list?",
+      "options": ["append()", "extend()", "add()", "insert()"],
+      "correct": 1
+    },
+    {
+      "question": "What is the output of 5 * 'a'?",
+      "options": ["aaaaa", "5a", "Error", "a5"],
+      "correct": 0
+    },
+    {
+      "question": "Which function gives you the memory address?",
+      "options": ["id()", "address()", "ref()", "mem()"],
+      "correct": 0
+    },
+    {
+      "question": "What is the output of 3 == 3.0?",
+      "options": ["True", "False", "Error", "None"],
+      "correct": 0
+    },
+    {
+      "question": "How do you write an if statement?",
+      "options": ["if x > y:", "if (x > y)", "if x > y then", "if x > y {}"],
+      "correct": 0
+    },
+    {
+      "question": "What is the output of [1,2,3][-1]?",
+      "options": ["1", "2", "3", "Error"],
+      "correct": 2
+    },
+    {
+      "question": "Which method removes whitespace from string?",
+      "options": ["strip()", "trim()", "cut()", "clean()"],
+      "correct": 0
+    },
+    {
+      "question": "What is the output of 2 + 3 * 4?",
+      "options": ["20", "14", "24", "9"],
+      "correct": 1
+    },
+    {
+      "question": "Which keyword is used to create a class?",
+      "options": ["class", "struct", "object", "def"],
+      "correct": 0
+    }
+  ]
+}

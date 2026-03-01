@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Upload Material{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto py-14">
+
+  <div class="card p-8 rounded-2xl shadow-lg">
+    <h2 class="text-2xl font-bold mb-6 text-center">
+      📤 Upload University Material
+    </h2>
+
+    <form method="POST" enctype="multipart/form-data" class="space-y-5">
+
+      <!-- University -->
+      <div>
+        <label class="form-label">University</label>
+        <input type="text" name="university"
+               value="Parul University"
+               class="form-input w-full" required>
+      </div>
+
+      <!-- Field -->
+      <div>
+        <label class="form-label">Field (B.Tech / BSc / BCA etc.)</label>
+        <input type="text" name="field"
+               placeholder="B.Tech"
+               required class="form-input w-full">
+      </div>
+
+      <!-- Course -->
+      <div>
+        <label class="form-label">Course (CSE / IT / AIML etc.)</label>
+        <input type="text" name="course"
+               placeholder="CSE"
+               required class="form-input w-full">
+      </div>
+
+      <!-- Semester -->
+      <div>
+        <label class="form-label">Semester</label>
+        <select name="semester" required class="form-input w-full">
+          <option value="">Select Semester</option>
+          {% for i in range(1,9) %}
+          <option value="Semester {{ i }}">Semester {{ i }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Subject Name -->
+      <div>
+        <label class="form-label">Subject Name</label>
+        <input type="text" name="subject_name"
+               placeholder="Engineering Mathematics"
+               required class="form-input w-full">
+      </div>
+
+      <!-- Subject Code -->
+      <div>
+        <label class="form-label">Subject Code</label>
+        <input type="text" name="subject_code"
+               placeholder="BTE101"
+               required class="form-input w-full">
+      </div>
+
+      <!-- Chapter Name -->
+      <div>
+        <label class="form-label">Chapter Name</label>
+        <input type="text" name="chapter_name"
+               placeholder="Unit 1 - Differential Equations"
+               required class="form-input w-full">
+      </div>
+
+      <!-- Material Type -->
+      <div>
+        <label class="form-label">Material Type</label>
+        <select name="type" required class="form-input w-full">
+          <option value="Notes">Notes</option>
+          <option value="Practical">Practical</option>
+          <option value="Assignment">Assignment</option>
+          <option value="Project">Project</option>
+          <option value="Guide">Guide</option>
+        </select>
+      </div>
+
+      <!-- PDF Upload -->
+      <div>
+        <label class="form-label">Upload PDF</label>
+        <input type="file" name="file"
+               accept=".pdf"
+               required class="form-input w-full">
+      </div>
+
+      <button type="submit" class="btn-primary w-full py-3">
+        🚀 Upload Material
+      </button>
+
+    </form>
+  </div>
+
+</div>
+{% endblock %}

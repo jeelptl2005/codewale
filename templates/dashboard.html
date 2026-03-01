@@ -1,0 +1,1297 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard - Code Wale{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Dashboard Layout */
+    .dashboard-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 30px 20px;
+    }
+    
+    /* Welcome Section */
+    .welcome-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 30px;
+        padding: 40px;
+        color: white;
+        margin-bottom: 40px;
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .welcome-section::before {
+        content: '⟨⟩';
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        font-size: 12rem;
+        opacity: 0.1;
+        color: white;
+        font-weight: 900;
+    }
+    
+    .welcome-title {
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 10px;
+    }
+    
+    .welcome-subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+    
+    /* Stats Grid */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+    
+    .stat-card {
+        background: white;
+        border-radius: 25px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        transition: all 0.3s;
+        border: 1px solid rgba(102, 126, 234, 0.1);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
+        border-color: #667eea;
+    }
+    
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #667eea20, #764ba220);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+    
+    .stat-value {
+        font-size: 2.8rem;
+        font-weight: 900;
+        color: #1a1a2e;
+        line-height: 1.2;
+        margin-bottom: 5px;
+    }
+    
+    .stat-label {
+        color: #64748b;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+    
+    .stat-trend {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: #22c55e20;
+        color: #22c55e;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+    
+    /* Advanced Charts Grid */
+    .charts-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+    
+    .chart-card {
+        background: white;
+        border-radius: 30px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        border: 1px solid rgba(102, 126, 234, 0.1);
+        transition: all 0.3s;
+        position: relative;
+    }
+    
+    .chart-card:hover {
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.1);
+        border-color: #667eea;
+    }
+    
+    .chart-card.large {
+        grid-column: span 2;
+    }
+    
+    .chart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+    
+    .chart-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #1a1a2e;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .chart-badge {
+        background: #667eea10;
+        color: #667eea;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+    
+    .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+        margin: 10px 0;
+    }
+    
+    .chart-container.small {
+        height: 200px;
+    }
+    
+    .chart-legend {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        color: #64748b;
+    }
+    
+    .legend-color {
+        width: 12px;
+        height: 12px;
+        border-radius: 4px;
+    }
+    
+    /* Language Cards Grid */
+    .languages-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 25px;
+        margin: 40px 0;
+    }
+    
+    .language-card {
+        background: white;
+        border-radius: 30px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        border: 2px solid #e2e8f0;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .language-card:hover {
+        transform: translateY(-5px);
+        border-color: #667eea;
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
+    }
+    
+    .language-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+    }
+    
+    .language-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .language-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #667eea15, #764ba215);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+    }
+    
+    .language-title {
+        flex: 1;
+    }
+    
+    .language-name {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #1a1a2e;
+        margin-bottom: 5px;
+    }
+    
+    .language-status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .status-badge {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+    
+    .status-badge.active {
+        background: #22c55e20;
+        color: #22c55e;
+    }
+    
+    .status-badge.completed {
+        background: #667eea20;
+        color: #667eea;
+    }
+    
+    .status-badge.pending {
+        background: #f59e0b20;
+        color: #f59e0b;
+    }
+    
+    /* Stats within Language Card */
+    .language-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin: 20px 0;
+        padding: 20px;
+        background: #f8fafc;
+        border-radius: 20px;
+    }
+    
+    .stat-item {
+        text-align: center;
+    }
+    
+    .stat-item-label {
+        font-size: 0.8rem;
+        color: #64748b;
+        margin-bottom: 5px;
+    }
+    
+    .stat-item-value {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #1a1a2e;
+        line-height: 1;
+    }
+    
+    .stat-item-unit {
+        font-size: 0.9rem;
+        color: #94a3b8;
+        margin-left: 2px;
+    }
+    
+    .progress-mini {
+        height: 8px;
+        background: #e2e8f0;
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 15px 0 10px;
+    }
+    
+    .progress-mini-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border-radius: 10px;
+        transition: width 0.3s ease;
+    }
+    
+    .language-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 15px;
+    }
+    
+    .topic-count {
+        font-size: 0.9rem;
+        color: #64748b;
+    }
+    
+    .action-btn {
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+    
+    .action-btn.continue {
+        background: #667eea;
+        color: white;
+    }
+    
+    .action-btn.continue:hover {
+        background: #5a67d8;
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px #667eea40;
+    }
+    
+    .action-btn.test {
+        background: #f59e0b;
+        color: white;
+    }
+    
+    .action-btn.test:hover {
+        background: #d97706;
+        transform: translateX(5px);
+    }
+    
+    .action-btn.certificate {
+        background: #22c55e;
+        color: white;
+    }
+    
+    .action-btn.certificate:hover {
+        background: #16a34a;
+        transform: translateX(5px);
+    }
+    
+    /* Test Results Section */
+    .tests-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+    
+    .test-card {
+        background: white;
+        border-radius: 25px;
+        padding: 25px;
+        border: 2px solid #e2e8f0;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+    }
+    
+    .test-card:hover {
+        transform: translateY(-5px);
+        border-color: #667eea;
+        box-shadow: 0 15px 35px rgba(102, 126, 234, 0.15);
+    }
+    
+    .test-card.passed {
+        border-color: #22c55e;
+        background: linear-gradient(135deg, #22c55e05, #ffffff);
+    }
+    
+    .test-card.failed {
+        border-color: #ef4444;
+        background: linear-gradient(135deg, #ef444405, #ffffff);
+    }
+    
+    .test-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    
+    .test-language {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #1a1a2e;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .test-badge {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+    
+    .test-badge.passed {
+        background: #22c55e;
+        color: white;
+    }
+    
+    .test-badge.failed {
+        background: #ef4444;
+        color: white;
+    }
+    
+    .test-score-circle {
+        width: 100px;
+        height: 100px;
+        margin: 15px auto;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .test-score-circle svg {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+    
+    .test-score-value {
+        position: relative;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #1a1a2e;
+        z-index: 2;
+    }
+    
+    .bg-circle {
+        stroke: #e2e8f0;
+        fill: none;
+        stroke-width: 8;
+    }
+    
+    .progress-circle {
+        fill: none;
+        stroke-width: 8;
+        stroke-linecap: round;
+        transition: stroke-dashoffset 1s ease;
+    }
+    
+    .test-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+    
+    .btn-certificate {
+        background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s;
+        flex: 1;
+        text-align: center;
+    }
+    
+    .btn-certificate:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px #f59e0b40;
+    }
+    
+    .btn-retest {
+        background: white;
+        color: #667eea;
+        border: 2px solid #667eea;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        flex: 1;
+        text-align: center;
+        text-decoration: none;
+    }
+    
+    .btn-retest:hover {
+        background: #667eea10;
+        transform: translateY(-2px);
+    }
+    
+    /* Activity Timeline */
+    .timeline-section {
+        background: white;
+        border-radius: 30px;
+        padding: 30px;
+        margin-top: 40px;
+    }
+    
+    .timeline-item {
+        display: flex;
+        gap: 20px;
+        padding: 15px;
+        border-bottom: 1px solid #e2e8f0;
+        transition: all 0.3s;
+    }
+    
+    .timeline-item:hover {
+        background: #f8fafc;
+        transform: translateX(5px);
+        border-radius: 10px;
+    }
+    
+    .timeline-icon {
+        width: 40px;
+        height: 40px;
+        background: #667eea10;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+    
+    .timeline-content {
+        flex: 1;
+    }
+    
+    .timeline-title {
+        font-weight: 600;
+        color: #1a1a2e;
+        margin-bottom: 5px;
+    }
+    
+    .timeline-time {
+        color: #94a3b8;
+        font-size: 0.8rem;
+    }
+    
+    /* Chart Controls */
+    .chart-controls {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+    }
+    
+    .chart-control-btn {
+        padding: 8px 20px;
+        border-radius: 30px;
+        border: 1px solid #e2e8f0;
+        background: white;
+        color: #64748b;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 0.9rem;
+    }
+    
+    .chart-control-btn:hover {
+        border-color: #667eea;
+        color: #667eea;
+        background: #667eea05;
+    }
+    
+    .chart-control-btn.active {
+        background: #667eea;
+        color: white;
+        border-color: #667eea;
+    }
+    
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 30px;
+        border: 2px dashed #e2e8f0;
+    }
+    
+    .empty-state .icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        opacity: 0.5;
+    }
+    
+    /* Section Title */
+    .section-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .charts-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .chart-card.large {
+            grid-column: span 1;
+        }
+        
+        .welcome-title {
+            font-size: 2rem;
+        }
+        
+        .languages-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+        <h1 class="welcome-title">Welcome back, {{ user.username if user else current_user }}! 👋</h1>
+        <p class="welcome-subtitle">Track your learning journey and celebrate your achievements</p>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <div class="stat-value">{{ stats.total_courses if stats else 0 }}</div>
+            <div class="stat-label">Active Courses</div>
+            <div class="stat-trend">{{ progress|length if progress else 0 }} total</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-value">{{ stats.completed_topics if stats else 0 }}/{{ stats.total_topics if stats else 0 }}</div>
+            <div class="stat-label">Topics Completed</div>
+            <div class="stat-trend">{{ ((stats.completed_topics|default(0) / stats.total_topics|default(1)) * 100)|int }}% Complete</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-value">{{ stats.avg_score if stats else 0 }}%</div>
+            <div class="stat-label">Average Quiz Score</div>
+            <div class="stat-trend">Across all quizzes</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-value">{{ stats.certificates if stats else 0 }}</div>
+            <div class="stat-label">Certificates Earned</div>
+            <div class="stat-trend">Keep going! 🚀</div>
+        </div>
+    </div>
+    
+    <!-- Advanced Charts Section -->
+    <div class="charts-grid">
+        <!-- 3D Progress Chart -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <div class="chart-title">
+                    <span>📊</span> 3D Progress Overview
+                </div>
+                <span class="chart-badge">Topics vs Quizzes</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="progressChart3D"></canvas>
+            </div>
+            <div class="chart-legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #667eea;"></div>
+                    <span>Completed Topics</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #f59e0b;"></div>
+                    <span>Quiz Scores</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Radial Progress Chart -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <div class="chart-title">
+                    <span>🎯</span> Radial Progress
+                </div>
+                <span class="chart-badge">Overall Completion</span>
+            </div>
+            <div class="chart-container" style="position: relative;">
+                <canvas id="radialProgressChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- Course Comparison Chart -->
+        <div class="chart-card large">
+            <div class="chart-header">
+                <div class="chart-title">
+                    <span>📈</span> Course Performance Matrix
+                </div>
+                <span class="chart-badge">Topics vs Quiz Scores</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="comparisonMatrixChart"></canvas>
+            </div>
+            <div class="chart-controls">
+                <button class="chart-control-btn active" onclick="updateChartType('bar')">Bar</button>
+                <button class="chart-control-btn" onclick="updateChartType('line')">Line</button>
+                <button class="chart-control-btn" onclick="updateChartType('radar')">Radar</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Languages Progress Cards -->
+    <h2 class="section-title">
+        <span>📚</span> Your Courses
+    </h2>
+    
+    <!-- Languages Progress Cards -->
+    <div class="languages-grid">
+        {% if progress and progress|length > 0 %}
+            {% for course in progress %}
+            <div class="language-card">
+                <div class="language-header">
+                    <div class="language-icon">{{ course.icon }}</div>
+                    <div class="language-title">
+                        <div class="language-name">{{ course.name }}</div>
+                        <div class="language-status">
+                            {% if course.completed == course.total %}
+                            <span class="status-badge completed">✅ Completed</span>
+                            {% elif course.completed > 0 %}
+                            <span class="status-badge active">▶️ In Progress</span>
+                            {% else %}
+                            <span class="status-badge pending">⏳ Not Started</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats -->
+                <div class="language-stats">
+                    <div class="stat-item">
+                        <div class="stat-item-label">Topics</div>
+                        <div>
+                            <span class="stat-item-value">{{ course.completed }}</span>
+                            <span class="stat-item-unit">/{{ course.total }}</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item-label">Quiz Score</div>
+                        <div>
+                            <span class="stat-item-value">{{ course.quiz_score }}</span>
+                            <span class="stat-item-unit">%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="progress-mini">
+                    <div class="progress-mini-fill" style="width: {{ course.percentage }}%;"></div>
+                </div>
+                
+                <!-- Action Button -->
+                <div class="language-footer">
+                    <span class="topic-count">{{ course.completed }}/{{ course.total }} topics</span>
+                    
+                    {% if course.completed == course.total %}
+                        <a href="{{ url_for('final_test', lang=course.key) }}" class="action-btn test">
+                            📝 Take Final Test
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('learn_language', lang=course.key, section='intro') }}" class="action-btn continue">
+                            Continue Learning
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <div class="icon">📖</div>
+                <h3>No courses started yet</h3>
+                <p>Start learning from our materials section</p>
+                <a href="{{ url_for('materials') }}" class="btn-primary">Browse Materials →</a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Test Results Section -->
+    {% if tests and tests|length > 0 %}
+        {% for test_item in tests %}
+            {% if not test_item.cheating_detected %}
+                {% if test_item.attempted >= 10 or test_item.score >= 70 %}
+                <div class="test-card passed">
+                    <div class="test-header">
+                        <div class="test-language">
+                            <span>{{ test_item.language|title }}</span>
+                        </div>
+                        <span class="test-badge passed">
+                            {% if test_item.attempted >= 10 and test_item.score >= 70 %}
+                                ⭐ Excellence
+                            {% elif test_item.attempted >= 10 %}
+                                📝 Attempted {{ test_item.attempted }}/50
+                            {% elif test_item.score >= 70 %}
+                                🎯 {{ test_item.score }}% Score
+                            {% endif %}
+                        </span>
+                    </div>
+                    
+                    <div class="test-score-circle">
+                        <span class="test-score-value">{{ test_item.score }}%</span>
+                    </div>
+                    
+                    <p style="text-align: center; margin: 10px 0;">
+                        Attempted: {{ test_item.attempted }}/50 questions
+                    </p>
+                    
+                    <div class="test-actions">
+                        {% if test_item.certificate %}
+                        <a href="{{ url_for('certificate', lang=test_item.language|lower) }}" class="btn-certificate">
+                            🎓 Download Certificate
+                        </a>
+                        {% else %}
+                        <a href="{{ url_for('certificate', lang=test_item.language|lower) }}" class="btn-certificate">
+                            🎓 Get Certificate
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% else %}
+                <div class="test-card warning">
+                    <div class="test-header">
+                        <div class="test-language">
+                            <span>{{ test_item.language|title }}</span>
+                        </div>
+                        <span class="test-badge warning">Need 10+ Q or 70%+</span>
+                    </div>
+                    <div class="test-score-circle">
+                        <span class="test-score-value">{{ test_item.score }}%</span>
+                    </div>
+                    <p style="color: #f59e0b; text-align: center; margin-top: 10px;">
+                        ⚠️ Attempted {{ test_item.attempted }}/50 questions with {{ test_item.score }}% score
+                    </p>
+                </div>
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+    
+    <!-- Recent Activity -->
+    {% if recent_quizzes and recent_quizzes|length > 0 %}
+    <div class="timeline-section">
+        <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+            <h3 style="font-size: 1.5rem; font-weight: 700;">⏱️ Recent Activity</h3>
+            <button class="clear-activity-btn" onclick="clearActivity()" style="background: #ef444410; color: #ef4444; border: 2px solid #ef4444; padding: 8px 20px; border-radius: 30px; cursor: pointer;">
+                🗑️ Clear
+            </button>
+        </div>
+        
+        <div id="activityContainer">
+            {% for quiz in recent_quizzes %}
+            <div class="timeline-item" data-id="{{ loop.index }}">
+                <div class="timeline-icon">📝</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">
+                        {{ quiz.language|title }} - {{ quiz.topic|title }}
+                    </div>
+                    <div class="timeline-time">
+                        Score: {{ quiz.score }}/{{ quiz.total }} ({{ (quiz.score/quiz.total*100)|int }}%) • 
+                        {{ quiz.attempted_at }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+    // Chart instances
+    let progressChart3D, radialProgressChart, comparisonMatrixChart;
+    let currentChartType = 'bar';
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        // Only initialize charts if there is progress data
+        {% if progress and progress|length > 0 %}
+        init3DProgressChart();
+        initRadialProgressChart();
+        initComparisonMatrixChart();
+        {% endif %}
+    });
+    
+    // 3D Progress Chart
+    function init3DProgressChart() {
+        const ctx = document.getElementById('progressChart3D')?.getContext('2d');
+        if (!ctx) return;
+        
+        const courses = [
+            {% for course in progress %}
+                '{{ course.name }}',
+            {% endfor %}
+        ];
+        
+        const completedData = [
+            {% for course in progress %}
+                {{ course.completed }},
+            {% endfor %}
+        ];
+        
+        const quizData = [
+            {% for course in progress %}
+                {{ course.quiz_score|default(0) }},
+            {% endfor %}
+        ];
+        
+        progressChart3D = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: courses,
+                datasets: [
+                    {
+                        label: 'Completed Topics',
+                        data: completedData,
+                        backgroundColor: 'rgba(102, 126, 234, 0.8)',
+                        borderRadius: 8,
+                        barPercentage: 0.6,
+                        categoryPercentage: 0.7
+                    },
+                    {
+                        label: 'Quiz Scores (%)',
+                        data: quizData,
+                        backgroundColor: 'rgba(245, 158, 11, 0.8)',
+                        borderRadius: 8,
+                        barPercentage: 0.6,
+                        categoryPercentage: 0.7
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: '#1a1a2e',
+                        titleColor: '#fff',
+                        bodyColor: '#e2e8f0',
+                        borderColor: '#667eea',
+                        borderWidth: 2,
+                        padding: 12,
+                        cornerRadius: 8
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0,0,0,0.03)',
+                            drawBorder: false
+                        },
+                        ticks: {
+                            font: {
+                                family: 'Poppins',
+                                size: 11
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            font: {
+                                family: 'Poppins',
+                                size: 11
+                            },
+                            maxRotation: 45,
+                            minRotation: 45
+                        }
+                    }
+                },
+                animation: {
+                    duration: 2000,
+                    easing: 'easeInOutQuart'
+                }
+            }
+        });
+    }
+    
+    // Radial Progress Chart
+    function initRadialProgressChart() {
+        const ctx = document.getElementById('radialProgressChart')?.getContext('2d');
+        if (!ctx) return;
+        
+        const completed = {{ stats.completed_topics|default(0) }};
+        const total = {{ stats.total_topics|default(1) }};
+        const percentage = Math.round((completed / total) * 100);
+        
+        radialProgressChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Completed', 'Remaining'],
+                datasets: [{
+                    data: [percentage, 100 - percentage],
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(226, 232, 240, 0.3)'
+                    ],
+                    borderColor: [
+                        '#667eea',
+                        '#e2e8f0'
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 10,
+                    spacing: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '75%',
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.raw + '%';
+                            }
+                        }
+                    }
+                },
+                animation: {
+                    animateRotate: true,
+                    animateScale: true,
+                    duration: 2000
+                }
+            }
+        });
+        
+        // Add center text manually
+        setTimeout(() => {
+            const chartContainer = document.getElementById('radialProgressChart').parentNode;
+            
+            // Remove existing center text if any
+            const existingText = chartContainer.querySelector('.radial-center-text');
+            if (existingText) existingText.remove();
+            
+            const centerText = document.createElement('div');
+            centerText.className = 'radial-center-text';
+            centerText.style.cssText = `
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                text-align: center;
+                pointer-events: none;
+            `;
+            centerText.innerHTML = `
+                <div style="font-size: 2.5rem; font-weight: 900; color: #667eea;">${percentage}%</div>
+                <div style="font-size: 0.9rem; color: #64748b;">Complete</div>
+            `;
+            chartContainer.appendChild(centerText);
+        }, 100);
+    }
+    
+    // Comparison Matrix Chart
+    function initComparisonMatrixChart() {
+        const ctx = document.getElementById('comparisonMatrixChart')?.getContext('2d');
+        if (!ctx) return;
+        
+        const courses = [
+            {% for course in progress %}
+                '{{ course.name }}',
+            {% endfor %}
+        ];
+        
+        const topicData = [
+            {% for course in progress %}
+                {{ course.completed }},
+            {% endfor %}
+        ];
+        
+        const quizData = [
+            {% for course in progress %}
+                {{ course.quiz_score|default(0) }},
+            {% endfor %}
+        ];
+        
+        if (currentChartType === 'radar') {
+            // Radar chart for skill comparison
+            comparisonMatrixChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: courses,
+                    datasets: [
+                        {
+                            label: 'Topics Completed',
+                            data: topicData,
+                            backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                            borderColor: '#667eea',
+                            borderWidth: 2,
+                            pointBackgroundColor: '#667eea',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: '#667eea'
+                        },
+                        {
+                            label: 'Quiz Scores',
+                            data: quizData,
+                            backgroundColor: 'rgba(245, 158, 11, 0.2)',
+                            borderColor: '#f59e0b',
+                            borderWidth: 2,
+                            pointBackgroundColor: '#f59e0b',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: '#f59e0b'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { family: 'Poppins', size: 11 }
+                            }
+                        }
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 5,
+                                font: { family: 'Poppins', size: 10 }
+                            },
+                            pointLabels: {
+                                font: { family: 'Poppins', size: 11 }
+                            }
+                        }
+                    }
+                }
+            });
+        } else {
+            // Bar or Line chart
+            comparisonMatrixChart = new Chart(ctx, {
+                type: currentChartType,
+                data: {
+                    labels: courses,
+                    datasets: [
+                        {
+                            label: 'Completed Topics',
+                            data: topicData,
+                            backgroundColor: 'rgba(102, 126, 234, 0.8)',
+                            borderColor: '#667eea',
+                            borderWidth: 2,
+                            tension: 0.4,
+                            fill: currentChartType === 'line' ? false : true
+                        },
+                        {
+                            label: 'Quiz Scores (%)',
+                            data: quizData,
+                            backgroundColor: 'rgba(245, 158, 11, 0.8)',
+                            borderColor: '#f59e0b',
+                            borderWidth: 2,
+                            tension: 0.4,
+                            fill: currentChartType === 'line' ? false : true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { family: 'Poppins', size: 11 }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(0,0,0,0.03)' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+    }
+    
+    function updateChartType(type) {
+        currentChartType = type;
+        
+        // Update active button
+        document.querySelectorAll('.chart-control-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        
+        // Reinitialize chart
+        if (comparisonMatrixChart) {
+            comparisonMatrixChart.destroy();
+        }
+        initComparisonMatrixChart();
+    }
+    
+    function clearActivity() {
+        const container = document.getElementById('activityContainer');
+        if (container) {
+            container.style.opacity = '0';
+            setTimeout(() => {
+                container.innerHTML = '<div style="text-align:center; padding:40px; color:#94a3b8;">Activity cleared from view (database intact)</div>';
+                container.style.opacity = '1';
+            }, 300);
+        }
+        
+        // Store in localStorage that activity is cleared
+        localStorage.setItem('activityCleared', 'true');
+    }
+    
+    function retest(lang) {
+        if(confirm('Are you sure you want to retake the test? Your previous score will be overwritten.')) {
+            window.location.href = `/final-test/${lang}`;
+        }
+    }
+    
+    // Check localStorage on load
+    document.addEventListener('DOMContentLoaded', function() {
+        if (localStorage.getItem('activityCleared') === 'true') {
+            const container = document.getElementById('activityContainer');
+            if (container) {
+                container.innerHTML = '<div style="text-align:center; padding:40px; color:#94a3b8;">Activity cleared from view (database intact)</div>';
+            }
+        }
+    });
+</script>
+{% endblock %}

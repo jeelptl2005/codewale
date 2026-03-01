@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Code Wale{% endblock %}</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { poppins: ['Poppins', 'sans-serif'] },
+          colors: {
+            primary:   { DEFAULT:'#6366f1', light:'#818cf8', dark:'#4f46e5' },
+            accent:    { DEFAULT:'#22d3ee', dark:'#0891b2' },
+            surface:   { DEFAULT:'#111128', card:'#1a1a3e', border:'#2a2a5a' },
+            dark:      { bg:'#0a0a14', text:'#e2e8f0' },
+            light:     { bg:'#f0f0ff', text:'#1a1a2e' }
+          },
+          animation: {
+            'fade-in':    'fadeIn .5s ease forwards',
+            'slide-up':   'slideUp .5s ease forwards',
+            'glow':       'glow 2s ease-in-out infinite alternate',
+            'float':      'float 3s ease-in-out infinite',
+            'typing':     'typing 2s steps(20) infinite'
+          },
+          keyframes: {
+            fadeIn:   { from:{ opacity:0 }, to:{ opacity:1 } },
+            slideUp:  { from:{ opacity:0, transform:'translateY(30px)' }, to:{ opacity:1, transform:'translateY(0)' } },
+            glow:     { from:{ boxShadow:'0 0 5px #6366f1' }, to:{ boxShadow:'0 0 30px #6366f1, 0 0 60px #22d3ee' } },
+            float:    { '0%,100%':{ transform:'translateY(0)' }, '50%':{ transform:'translateY(-10px)' } },
+            typing:   { '0%,100%':{ width:'0' }, '50%':{ width:'100%' } }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts - Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  {% block extra_css %}{% endblock %}
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⟨⟩</text></svg>" />
+</head>
+<body class="font-poppins bg-[#f0f0ff] text-[#1a1a2e]">
+
+  <!-- Animated BG Grid -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="grid-bg absolute inset-0 opacity-[0.05]"></div>
+    <div class="absolute top-20 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute bottom-20 -right-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-float" style="animation-delay:1.5s"></div>
+  </div>
+
+  <!-- ════════════ NAVBAR ════════════ -->
+  <nav id="navbar" class="sticky top-0 z-50 transition-all duration-300">
+    <div class="nav-blur absolute inset-0"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+
+        <!-- Logo -->
+        <a href="{{ url_for('index') }}" class="flex items-center gap-2 group">
+          <div class="logo-icon w-9 h-9 rounded-xl flex items-center justify-center text-white font-black text-sm bg-gradient-to-br from-primary to-accent group-hover:scale-110 transition-transform shadow-lg">
+            &lt;/&gt;
+          </div>
+          <span class="text-xl font-extrabold gradient-text hidden sm:block">Code Wale</span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden md:flex items-center gap-1">
+          {% set nav_items = [
+            ('index',     'Home',        '🏠'),
+            ('about',     'About',       '👤'),
+            ('materials', 'Materials',   '📚'),
+            ('codes',     'Codes',       '💻'),
+            ('contact',   'Contact Us',  '✉️'),
+            ('dashboard', 'Dashboard',   '📊'),
+          ] %}
+          {% for endpoint, label, icon in nav_items %}
+          <a href="{{ url_for(endpoint) }}"
+             class="nav-link px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-1.5 transition-all duration-200
+                    {% if request.endpoint == endpoint %}nav-active{% endif %}">
+            <span class="text-xs">{{ icon }}</span>{{ label }}
+          </a>
+          {% endfor %}
+
+          {% if user_email == 'jeelptl2005@gmail.com' %}
+          <a href="{{ url_for('upload_material') }}"
+             class="nav-link px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-1.5 transition-all duration-200
+                    {% if request.endpoint == 'upload_material' %}nav-active{% endif %}">
+            <span class="text-xs">⬆️</span>Upload
+          </a>
+          {% endif %}
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Auth Buttons -->
+          {% if current_user %}
+          <div class="hidden md:flex items-center gap-2">
+            <span class="text-sm font-medium opacity-70 hidden lg:block">Hi, {{ current_user }} 👋</span>
+            <a href="{{ url_for('logout') }}" class="btn-secondary text-sm">Logout</a>
+          </div>
+          {% else %}
+          <div class="hidden md:flex items-center gap-2">
+            <a href="{{ url_for('login') }}" class="btn-ghost text-sm">Login</a>
+            <a href="{{ url_for('signup') }}" class="btn-primary text-sm">Sign Up</a>
+          </div>
+          {% endif %}
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" class="md:hidden w-9 h-9 rounded-xl nav-control-btn flex items-center justify-center">
+            <svg id="menu-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="close-icon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-gray-200">
+        {% for endpoint, label, icon in nav_items %}
+        <a href="{{ url_for(endpoint) }}"
+           class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium my-0.5 transition-all
+                  {% if request.endpoint == endpoint %}nav-active{% endif %} hover:bg-primary/10">
+          <span>{{ icon }}</span>{{ label }}
+        </a>
+        {% endfor %}
+        <div class="border-t border-gray-200 mt-3 pt-3 flex gap-2">
+          {% if current_user %}
+          <a href="{{ url_for('logout') }}" class="btn-secondary text-sm flex-1 text-center">Logout</a>
+          {% else %}
+          <a href="{{ url_for('login') }}" class="btn-ghost text-sm flex-1 text-center">Login</a>
+          <a href="{{ url_for('signup') }}" class="btn-primary text-sm flex-1 text-center">Sign Up</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════ FLASH MESSAGES ════════════ -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div id="flash-container" class="fixed top-20 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full">
+    {% for category, message in messages %}
+    <div class="flash-msg flash-{{ category }} animate-slide-up" data-timeout="5000">
+      <div class="flex items-start gap-3">
+        <span class="flash-icon text-lg flex-shrink-0">
+          {% if category == 'success' %}✅{% elif category == 'error' or category == 'danger' %}❌{% elif category == 'warning' %}⚠️{% else %}ℹ️{% endif %}
+        </span>
+        <p class="text-sm font-medium flex-1">{{ message | safe }}</p>
+        <button onclick="this.closest('.flash-msg').remove()" class="flex-shrink-0 opacity-60 hover:opacity-100 ml-2">✕</button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  <!-- ════════════ MAIN CONTENT ════════════ -->
+  <main class="relative z-10 min-h-screen">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ════════════ FOOTER ════════════ -->
+  <footer class="relative z-10 border-t border-gray-200 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-black text-xs">&lt;/&gt;</div>
+            <span class="text-xl font-extrabold gradient-text">Code Wale</span>
+          </div>
+          <p class="text-sm opacity-60 leading-relaxed">Your ultimate coding companion. Learn, practice, and master programming languages with curated resources and university materials.</p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4 text-primary">Quick Links</h4>
+          <div class="grid grid-cols-2 gap-2">
+            {% for endpoint, label, icon in nav_items %}
+            <a href="{{ url_for(endpoint) }}" class="text-sm opacity-60 hover:opacity-100 hover:text-primary transition-all flex items-center gap-1">{{ icon }} {{ label }}</a>
+            {% endfor %}
+          </div>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4 text-primary">Connect</h4>
+          <div class="flex gap-3">
+            <a href="#" class="social-btn" title="GitHub">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a href="#" class="social-btn" title="LinkedIn">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" class="social-btn" title="Twitter">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+            </a>
+          </div>
+          <p class="text-sm opacity-50 mt-4">Made by Jeel Patel</p>
+        </div>
+      </div>
+      <div class="border-t border-gray-200 pt-6 text-center text-xs opacity-40">
+        <p>© 2026 Code Wale. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JS -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+
+  <!-- Auto-logout when browser/tab is closed and reopened -->
+  <script>
+    (function() {
+      var urlParams = new URLSearchParams(window.location.search);
+      // If we just logged in, set the sessionStorage flag first
+      if (urlParams.get('src') === 'login') {
+        sessionStorage.setItem('cw_active', '1');
+        // Clean URL without reload
+        var cleanUrl = window.location.pathname + window.location.hash;
+        history.replaceState(null, '', cleanUrl);
+      }
+
+      {% if current_user %}
+        // User is logged in on server — check if browser session is fresh
+        if (!sessionStorage.getItem('cw_active')) {
+          // sessionStorage was cleared (browser closed & reopened) → auto logout
+          window.location.href = '{{ url_for("auto_logout") }}';
+        } else {
+          // Refresh the flag
+          sessionStorage.setItem('cw_active', '1');
+        }
+      {% else %}
+        // User is logged out — clear the flag
+        sessionStorage.removeItem('cw_active');
+      {% endif %}
+    })();
+  </script>
+</body>
+</html>

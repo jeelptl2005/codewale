@@ -1,0 +1,203 @@
+/* materials.css */
+
+.controls-bar {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 24px;
+  backdrop-filter: blur(12px);
+}
+
+.skeleton-card {
+  cursor: default;
+  pointer-events: none;
+}
+
+.lang-card .topics-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.topic-chip {
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(99,102,241,0.1);
+  border: 1px solid rgba(99,102,241,0.2);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.level-badge {
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+.level-Beginner     { background: rgba(34,197,94,0.15); color: #22c55e; }
+.level-Intermediate { background: rgba(245,158,11,0.15); color: #f59e0b; }
+.level-Advanced     { background: rgba(239,68,68,0.15);  color: #ef4444; }
+
+/* Uni tabs */
+.uni-tab {
+  padding: 10px 24px;
+  border-radius: 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  transition: all 0.2s;
+  font-family: 'Poppins', sans-serif;
+}
+.uni-tab.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+}
+
+/* Semester accordion */
+.sem-accordion {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.sem-accordion:hover { border-color: rgba(99,102,241,0.3); }
+
+/* PDF item */
+.pdf-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: rgba(99,102,241,0.04);
+  border: 1px solid transparent;
+  transition: all 0.2s;
+  gap: 12px;
+}
+.pdf-item:hover {
+  background: rgba(99,102,241,0.1);
+  border-color: rgba(99,102,241,0.3);
+}
+.pdf-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+.pdf-icon-notes    { background: rgba(99,102,241,0.15); }
+.pdf-icon-practical{ background: rgba(34,197,94,0.15);  }
+.pdf-icon-project  { background: rgba(245,158,11,0.15); }
+.pdf-icon-guide    { background: rgba(34,211,238,0.15); }
+
+/* Modal */
+.modal-lang-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-lang-icon {
+  font-size: 3rem;
+  width: 72px; height: 72px;
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(99,102,241,0.1);
+  flex-shrink: 0;
+}
+
+/* ═══ W3Schools-style modal ═══ */
+.w3-header {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: rgba(99,102,241,0.05);
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+}
+.w3-tagline {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.w3-section { margin-bottom: 24px; }
+.w3-section-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text);
+  border-bottom: 2px solid rgba(99,102,241,0.2);
+  padding-bottom: 6px;
+}
+.w3-text {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+.w3-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.w3-list li {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  padding-left: 20px;
+  position: relative;
+  line-height: 1.6;
+}
+.w3-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #22c55e;
+  font-weight: 700;
+}
+.w3-example-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.w3-code-block {
+  background: #0d0d1f;
+  border: 1px solid rgba(99,102,241,0.25);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.w3-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: rgba(99,102,241,0.08);
+  border-bottom: 1px solid rgba(99,102,241,0.15);
+}
+.w3-note {
+  background: rgba(245,158,11,0.08);
+  border-left: 4px solid #f59e0b;
+  border-radius: 0 10px 10px 0;
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  line-height: 1.65;
+}
+.w3-note strong { color: #f59e0b; }
+.w3-cta {
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+}

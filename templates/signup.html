@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Sign Up — Code Wale{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+  <div class="auth-card reveal">
+    <!-- Logo -->
+    <div class="text-center mb-8">
+      <a href="{{ url_for('index') }}" class="inline-flex items-center gap-2 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-black">&lt;/&gt;</div>
+      </a>
+      <h1 class="text-2xl font-black">Create Account 🚀</h1>
+      <p class="text-sm opacity-60 mt-1">Join Code Wale and start your journey today</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('signup') }}" id="signup-form">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input type="text" name="username" class="form-input" placeholder="coderninja"
+               value="{{ form_data.get('username', '') }}" required minlength="3" maxlength="50" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" name="email" class="form-input" placeholder="you@example.com"
+               value="{{ form_data.get('email', '') }}" required autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="password-field">
+          <input type="password" name="password" id="password-input" class="form-input" placeholder="At least 6 characters"
+                 required minlength="6" autocomplete="new-password" oninput="checkStrength(this.value)" />
+          <button type="button" class="pass-toggle" onclick="togglePassword('password-input', this)">👁️</button>
+        </div>
+        <!-- Password strength bar -->
+        <div class="strength-bar mt-2">
+          <div id="strength-fill" class="strength-fill"></div>
+        </div>
+        <p id="strength-label" class="text-xs mt-1 opacity-60"></p>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm Password</label>
+        <div class="password-field">
+          <input type="password" name="confirm_password" id="confirm-input" class="form-input" placeholder="Repeat your password"
+                 required autocomplete="new-password" />
+          <button type="button" class="pass-toggle" onclick="togglePassword('confirm-input', this)">👁️</button>
+        </div>
+        <p id="match-msg" class="text-xs mt-1 hidden"></p>
+      </div>
+
+      <p class="text-xs opacity-50 mb-4">
+        By signing up, you agree to receive a verification email. We don't share your data with anyone.
+      </p>
+
+      <button type="submit" id="signup-btn" class="btn-primary w-full py-4 text-base">
+        <span id="signup-btn-text">✨ Create Account</span>
+      </button>
+    </form>
+
+    <p class="text-center text-sm opacity-60 mt-6">
+      Already have an account?
+      <a href="{{ url_for('login') }}" class="text-primary font-semibold hover:underline">Sign in →</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}
